@@ -12,14 +12,12 @@ def instlen(l):
         ok=True
         for slice in range(ll):
             ss=l[slice::ll]
-            ss=ss.replace("?","")
-            if len(set(ss))>1:
+            if len(set(ss.replace("?","")))>1:
                 ok=False
                 break
         if ok:
             return ll
     
-
 for l in inp:
     p1+=instlen(l)
 
