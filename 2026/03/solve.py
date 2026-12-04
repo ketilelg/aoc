@@ -5,8 +5,8 @@ with open(sys.argv[1] if (len(sys.argv) == 2) else "input") as f:
 
 p1 = p2 = 0
 
-for l in inp:
-    print("l", l)
+#for l in inp:
+#    print("l", l)
 
 w = len(inp[0])
 h = len(inp)
@@ -35,7 +35,7 @@ for y in range(h):
                         and (x - r, y + d - r) in trees
                     ):
                         p2 += 1
-
+                        
 
 print("1:", p1)
 print("2:", p2)
