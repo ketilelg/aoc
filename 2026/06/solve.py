@@ -1,0 +1,102 @@
+import sys
+from collections import defaultdict,Counter
+import re
+from functools import cache
+from copy import deepcopy
+
+
+with open(sys.argv[1] if (len(sys.argv) == 2) else 'input') as f:
+    inp = f.read().strip().split("\n")
+
+p1=p2=0
+
+for l in inp:
+    print("l",l)
+
+lightsd=defaultdict(list)
+
+for l in inp:
+    pl,ll=l.split("-")
+    lll=ll.split(",")
+    for light in lll:
+        lightsd[light].append(pl)
+        lightsd[pl].append(light)
+
+lights=dict(lightsd)
+l2=deepcopy(lightsd)
+# print("lll",lights)
+
+for ll in lights:
+    print("ll",ll,lights[ll],len(lights[ll]))
+
+
+
+while len(lights)>1:
+    # fjern kanter.. før eller siden sitter man igjen med midten
+    print("fff",len(lights))
+
+    # for ll in lights:
+    #     if len(lights[ll]) == 2:
+    #         break
+    # for rp in lights[ll]:
+    #     print("rrr",rp,ll)
+    #     lights[rp].remove(ll)
+    # lights.pop(ll)
+    
+
+    lcopy=deepcopy(lights)
+    for l in lights:
+        if len(lights[l]) < 4:
+#            print("removing",l,lights[l],len(lights[l]))
+            for rp in lights[l]:
+                if rp in lcopy:
+                    lcopy[rp].remove(l)
+            del lcopy[l] # ].pop(l)
+    lights=deepcopy(lcopy)
+
+p1=list(lights.keys())[0]
+print("1:",p1)
+
+
+# tomt kart, 100x100 burde være rikelig. 
+
+lmap = [["0"] * 100 for i in range(100)]
+mid=p1
+lmap[50][50]=mid
+lmap[49][50]=l2[mid][3]
+lmap[51][50]=l2[mid][0]
+lmap[50][49]=l2[mid][1]
+lmap[50][51]=l2[mid][2]
+
+def filler(x,y):
+
+    if lmap[x][y] in ["1","2","3","7","2026"]:
+        print("hmm",x,y,lmap[x][y])
+    this=lmap[x][y]
+    for xx in range(x-1,x+2):
+        for yy in range(y-1,y+2):
+            if lmap[xx][yy]=="0":
+                print("new",xx,yy)
+                nnei=0
+                nset=[]
+                for nn in lmap[xx-1][yy],lmap[xx+1][yy],lmap[xx][yy-1],lmap[xx][yy+1]:
+                    print("nn",nn)
+                    if int(nn)>0:
+                        nnei+=1
+                print("nnei",nnei,xx,yy)
+                if nnei==2:
+                    allneighs=l2[lmap[xx-1][yy]]+l2[lmap[xx+1][yy]]+l2[lmap[xx][yy-1]]+l2[lmap[xx][yy+1]]
+                    while this in allneighs:
+                        allneighs.remove(this)
+                    fa = Counter(allneighs)
+
+                    res = sorted(allneighs, key=lambda x: -fa[x])
+
+                    print("l2",allneighs,res,fa,res[0])
+                    lmap[xx][yy]=res[0]
+                nnei=0
+                nset=[]
+
+filler(50,50)
+
+print("2:",p2)
