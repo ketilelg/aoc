@@ -94,8 +94,31 @@ def filler(x,y):
 
                     print("l2",allneighs,res,fa,res[0])
                     lmap[xx][yy]=res[0]
+
+    for xx in range(x-1,x+2):
+        for yy in range(y-1,y+2):
+            if lmap[xx][yy]!="0":
+                print("3?",xx,yy)
                 nnei=0
                 nset=[]
+                for nn in lmap[xx-1][yy],lmap[xx+1][yy],lmap[xx][yy-1],lmap[xx][yy+1]:
+                    print("nn",nn)
+                    if int(nn)>0:
+                        nnei+=1
+                print("nnei",nnei,xx,yy)
+                if nnei==3:
+                    myneighs=[lmap[xx-1][y],lmap[xx+1][y],lmap[xx][y-1],lmap[xx][y+1]]
+                    myneighs.remove("0")
+                    
+                    allneighs=l2[lmap[xx-1][yy]]+l2[lmap[xx+1][yy]]+l2[lmap[xx][yy-1]]+l2[lmap[xx][yy+1]]
+                    while this in allneighs:
+                        allneighs.remove(this)
+                    fa = Counter(allneighs)
+
+                    res = sorted(allneighs, key=lambda x: -fa[x])
+
+                    print("l2",allneighs,res,fa,res[0])
+                    lmap[xx][yy]=res[0]
 
 filler(50,50)
 
