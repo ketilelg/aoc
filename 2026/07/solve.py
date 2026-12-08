@@ -1,6 +1,8 @@
 import re
 import sys
 from collections import defaultdict
+# from sympy import solve,symbols
+
 
 with open(sys.argv[1] if (len(sys.argv) == 2) else "input") as f:
     inp = f.read().strip().split("\n")
@@ -59,7 +61,7 @@ while Changed:
     Changed = False
     print("round\n")
     for i, l in enumerate(inp):
-        print("l", i, l)
+#        print("l", i, l)
         n, p = l.split(" is ")
         instr[n] = p
         ii = p.split(" ")
@@ -71,13 +73,15 @@ while Changed:
                     ni[ix] = nl
                     Changed = True
         elif ii[1] == "from":
-            print("fff", n, ii)
+#            print("fff", n, ii)
+            if n=="SHOVEL":
+                print("SHOVEL!",ii)
             if "," not in ii[2] and "," in n:
-                x1, y1 = map(int, n[1:-1].split(","))
-                x2, y2 = map(int, ii[0][1:-1].split(","))
+                x1, y1 = map(int, n.split(","))
+                x2, y2 = map(int, ii[0].split(","))
                 tx = x1 + x2
                 ty = y1 + y2
-                npos = f"({tx},{ty})"
+                npos = f"{tx},{ty}"
                 for ix, ll in enumerate(inp):
                     nl = re.sub(r"\b" + ii[2] + r"\b", npos, ll)
                     if nl != ll:
@@ -85,22 +89,74 @@ while Changed:
                         ni[ix] = nl
                         Changed = True
             elif "," in ii[2] and "," not in n:
-                x1, y1 = map(int, ii[2][1:-1].split(","))
-                x2, y2 = map(int, ii[0][1:-1].split(","))
+                x1, y1 = map(int, ii[2].split(","))
+                x2, y2 = map(int, ii[0].split(","))
                 tx = x1 + x2
                 ty = y1 + y2
-                npos = f"({tx},{ty})"
+                npos = f"{tx},{ty}"
+                if n=="SHOVEL":
+                    print("SHOVEL at ",npos)
+                print("fff2")
                 for ix, ll in enumerate(inp):
                     nl = re.sub(r"\b" + n + r"\b", npos, ll)
                     if nl != ll:
                         print("llxf2", ll, "--", nl)
                         ni[ix] = nl
                         Changed = True
+        elif ii[0]=="between":
+#            print("fff", n, ii)
+            if "," not in ii[3] and "," in n and "," in ii[1]:
+                x1, y1 = map(int, n.split(","))
+                x2, y2 = map(int, ii[1].split(","))
+                tx = (2*x1) - x2
+                ty = (2*y1) - y2 #omgjør regning
+                npos = f"{tx},{ty}"
+                if ii[3]=="X":
+                    print("X is at ",npos)
+                    exit()
+                for ix, ll in enumerate(inp):
+                    nl = re.sub(r"\b" + ii[3] + r"\b", npos, ll)
+                    if nl != ll:
+                        print("llxb1", ll, "--", nl)
+                        ni[ix] = nl
+                        Changed = True
+            elif "," in ii[3] and "," not in n and "," in ii[1]:
+                x1, y1 = map(int, ii[3].split(","))
+                x2, y2 = map(int, ii[1].split(","))
+                tx = int((x1 + x2)/2)
+                ty = int((y1 + y2)/2)
+                npos = f"{tx},{ty}"
+                print("fff2")
+                for ix, ll in enumerate(inp):
+                    nl = re.sub(r"\b" + n + r"\b", npos, ll)
+                    if nl != ll:
+                        print("llxb2", ll, "--", nl)
+                        ni[ix] = nl
+                        Changed = True
+            elif "," in ii[3] and ","  in n and "," not in ii[1]:
+                x1, y1 = map(int, n.split(","))
+                x2, y2 = map(int, ii[3].split(","))
+                tx = (2*x1) - x2
+                ty = (2*y1) + y2
+                npos = f"{tx},{ty}"
+                print("fff2")
+                for ix, ll in enumerate(inp):
+                    nl = re.sub(r"\b" + ii[1] + r"\b", npos, ll)
+                    if nl != ll:
+                        print("llxb3", ll, "--", nl)
+                        ni[ix] = nl
+                        Changed = True
+
 
     inp = ni.copy()
 
 
-print("inp", ni)
+#for l in inp:
+#    print("i: ",l)
+#    ll=l.split(" ")
+#    if ll[2]
+
+# print("inp", ni)
 
 
 print("2:", p2)
