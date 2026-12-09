@@ -151,9 +151,9 @@ while Changed:
     inp = ni.copy()
 
 
-#for l in inp:
-#    print("i: ",l)
-#    ll=l.split(" ")
+for l in inp:
+    print("i: ",l)
+    ll=l.split(" ")
 #    if ll[2]
 
 # print("inp", ni)
