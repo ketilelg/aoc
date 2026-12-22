@@ -68,6 +68,13 @@ lmap[51][50]=l2[mid][0]
 lmap[50][49]=l2[mid][1]
 lmap[50][51]=l2[mid][2]
 
+def printm(sx,ex,sy,ey):
+    print("---")
+    for y in range(sy,ey):
+        for x in range(sx,ex):
+            print(f"{lmap[y][x]:>5}",end="")
+        print("")
+
 def filler(x,y):
 
     if lmap[x][y] in ["1","2","3","7","2026"]:
@@ -75,6 +82,7 @@ def filler(x,y):
     this=lmap[x][y]
     for xx in range(x-1,x+2):
         for yy in range(y-1,y+2):
+#            printm(45,55,45,55)
             if lmap[xx][yy]=="0":
                 print("new",xx,yy)
                 nnei=0
@@ -97,28 +105,38 @@ def filler(x,y):
 
     for xx in range(x-1,x+2):
         for yy in range(y-1,y+2):
+            printm(35,65,35,65)
             if lmap[xx][yy]!="0":
                 print("3?",xx,yy)
                 nnei=0
                 nset=[]
-                for nn in lmap[xx-1][yy],lmap[xx+1][yy],lmap[xx][yy-1],lmap[xx][yy+1]:
+                for nnp in [(xx-1,yy),(xx+1,yy),(xx,yy-1),(xx,yy+1)]:
+                #lmap[xx-1][yy],lmap[xx+1][yy],lmap[xx][yy-1],lmap[xx][yy+1]:
+                    nn=lmap[nnp[0]][nnp[1]]
                     print("nn",nn)
                     if int(nn)>0:
                         nnei+=1
+                    else:
+                        nulp=nnp
+                    
                 print("nnei",nnei,xx,yy)
                 if nnei==3:
-                    myneighs=[lmap[xx-1][y],lmap[xx+1][y],lmap[xx][y-1],lmap[xx][y+1]]
-                    myneighs.remove("0")
+                    myneighs=[lmap[xx-1][yy],lmap[xx+1][yy],lmap[xx][yy-1],lmap[xx][yy+1]]
+                    print("myn",myneighs)
+                    # myneighs.remove("0")
+                    newnei=sorted(set(l2[lmap[xx][yy]])-set(myneighs))[0]
+                    print("mmmm",l2[lmap[xx][yy]],newnei)
                     
-                    allneighs=l2[lmap[xx-1][yy]]+l2[lmap[xx+1][yy]]+l2[lmap[xx][yy-1]]+l2[lmap[xx][yy+1]]
-                    while this in allneighs:
-                        allneighs.remove(this)
-                    fa = Counter(allneighs)
-
-                    res = sorted(allneighs, key=lambda x: -fa[x])
-
-                    print("l2",allneighs,res,fa,res[0])
-                    lmap[xx][yy]=res[0]
+#                    allneighs=l2[lmap[xx-1][yy]]+l2[lmap[xx+1][yy]]+l2[lmap[xx][yy-1]]+l2[lmap[xx][yy+1]]
+#                    while this in allneighs:
+#                        allneighs.remove(this)
+#                    fa = Counter(allneighs)
+#
+#                    res = sorted(allneighs, key=lambda x: -fa[x])
+#
+#                    print("l2",allneighs,res,fa,res[0])
+                    lmap[nulp[0]][nulp[1]]=newnei
+                    filler(nulp[0],nulp[1])
 
 filler(50,50)
 
