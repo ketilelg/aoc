@@ -44,12 +44,15 @@ def findloc(n):
                 x1, y1 = map(int, findloc(ii[1]))
             if ii[3] in instr:
                 x2, y2 = map(int, findloc(ii[3]))
-            return (x1 + x2) / 2, (y1 + y2) / 2
+            return (x1 + x2) // 2, (y1 + y2) // 2
         else:
             rx, ry = map(int, ii[0].split(","))
+            print("fl",rx,ry,ii[2])
             x, y = findloc(ii[2])
             return rx + x, ry + y
-
+    else:
+        print("findlocnn",n)
+        return 0,0
 
 p1x, p1y = findloc("SHOVEL")
 
@@ -155,6 +158,9 @@ for l in inp:
     print("i: ",l)
     ll=l.split(" ")
 #    if ll[2]
+
+for nn in ["STK","QQM","SHOVEL","CVJS","KDFWQ","QG","TBMM","PH"]:
+    print("nn",nn,findloc(nn))
 
 # print("inp", ni)
 

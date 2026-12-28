@@ -22,11 +22,60 @@ def run(acc):
     return acc
 
 
+def nur(vv): #run in reverse, build up list of possible inputs that vil give vv as result.
+    slist=set() # liste av intervaller 
+    slist.add((vv,vv))
+    for l in reversed(inp):
+        nslist=set()
+        print("n",l,len(slist))
+        inst=l.split(" ")
+        for ts,te in slist: #ts=targetstart, te=targetend
+            if len(inst) < 6: #enkel justering
+                if inst[3] == "+":
+                    nslist.add((ts - int(inst[4]),(te - int(inst[4])))
+                elif inst[3] == "-":
+                    nslist.add((int(inst[2])-ts,int(inst[2])-te))
+                else:
+                    print("hæ?")
+                    exit()
+            else: # en if, her kan det skje ting
+                op = inst[7]
+                comp = int(inst[8])
+                if op == "<": # tenkt >=
+                    if target >= comp: #target 0 eller 1? hvordan håndtere intervall..
+                        nslist.add(target)
+                    if inst[3] == "+":
+                        ttt=target - int(inst[4])
+                    elif inst[3] == "-":
+                        ttt=int(inst[2])-target
+                    else:
+                        print("hæ2?")
+                        exit()
+#                    print("lt",ttt,comp)
+                    if ttt < comp:
+                        nslist.add(ttt)
+                elif op == ">": # tenkt <=
+                    if target <= comp:
+                        nslist.add(target)
+                    if inst[3] == "+":
+                        ttt=target - int(inst[4])
+                    elif inst[3] == "-":
+                        ttt=int(inst[2])-target
+                    else:
+                        print("hæ2?")
+                        exit()
+#                    print("lt",ttt,comp)
+                    if ttt > comp:
+                        nslist.add(ttt)
+                        
+        #her må vi kompaktere lista, finne overlappende intervaller og kollapse dem
+        slist=nslist.copy()   
+#        print("loopend",slist,nslist)
+    print("nur",slist)
+    return(len(slist))
 print("1:",run(2026))
 
-for aa in range(0,1000):
-    if run(aa)==2026:
-        p2+=1
-        print("aa",aa)
+p2=nur(2026)
 
 print("2:",p2)
+# 20 000 000 er for lite. 
