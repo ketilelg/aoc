@@ -42,7 +42,7 @@ def nur(vv): #run in reverse, build up list of possible inputs that vil give vv 
                 op = inst[7]
                 comp = int(inst[8])
                 if op == "<": # tenkt >=
-                    if target >= comp: #target 0 eller 1? hvordan håndtere intervall..
+                    if target >= comp: #ts eller te?  hvordan håndtere intervall..
                         nslist.add(target)
                     if inst[3] == "+":
                         ttt=target - int(inst[4])
@@ -72,7 +72,7 @@ def nur(vv): #run in reverse, build up list of possible inputs that vil give vv 
         slist=nslist.copy()   
 #        print("loopend",slist,nslist)
     print("nur",slist)
-    return(len(slist))
+    return(len(slist)) #nope. her må det summeres lengder av intervaller.
 print("1:",run(2026))
 
 p2=nur(2026)
